@@ -43,7 +43,8 @@ Evaluated on the held-out test set (`n = 570`, `89` churners) and 5-fold stratif
 - `src/model_service.py` — Cached `model.joblib` loader, feature engineering (`Failure Rate`, encoding, `np.sqrt`), and inference pipeline.
 - `src/ui_components.py` — Modular SaaS dashboard sections, cached PNG asset loader, click-to-toggle dropdowns, and verdict card renderers.
 - `assets/style.css` — External light-mode monochrome stylesheet (`#F4F6F9` canvas, frosted white cards, `#18181B` obsidian accents).
-- `assets/handset_bg.png` — Centered transparent studio cutout of a horizontal upward-curved black vintage telephone handset suspended on a coiled cord.
+- `assets/handset_bg.png` — Centered transparent studio cutout of a horizontal upward-curved black vintage telephone handset suspended on a coiled cord (desktop).
+- `assets/handset_bg_mobile.png` — Extended-cord vertical variant of the hanging handset backdrop tailored for portrait mobile screens.
 - `.streamlit/config.toml` — Native Streamlit monochrome light theme palette and `toolbarMode = "viewer"` client configuration.
 - `model.joblib` — Serialized scikit-learn `Pipeline` (`ColumnTransformer` + `StandardScaler` + `KNeighborsClassifier(n_neighbors=5)`).
 - `requirements.txt` — Pinned Python dependencies matching the environment used to serialize the model.

@@ -6,6 +6,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 MODEL_PATH = ROOT_DIR / "model.joblib"
 STYLE_PATH = ROOT_DIR / "assets" / "style.css"
 HANDSET_BG_PATH = ROOT_DIR / "assets" / "handset_bg.png"
+HANDSET_MOBILE_BG_PATH = ROOT_DIR / "assets" / "handset_bg_mobile.png"
 
 USAGE_COLS = [
     "Seconds of Use",

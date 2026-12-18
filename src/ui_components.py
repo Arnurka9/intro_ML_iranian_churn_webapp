@@ -10,6 +10,7 @@ from src.config import (
     AGE_GROUP_OPTIONS,
     COMPLAINS_OPTIONS,
     HANDSET_BG_PATH,
+    HANDSET_MOBILE_BG_PATH,
     MODEL_KPIS,
     PRESETS,
     STATUS_OPTIONS,
@@ -81,13 +82,21 @@ def apply_preset(preset_name: str) -> None:
 
 
 def inject_styles() -> None:
-    """Load the external monochrome SaaS stylesheet with cached handset backdrop."""
+    """Load the external monochrome SaaS stylesheet with cached desktop & mobile backdrops."""
     handset_uri = _load_png_data_uri(
         str(HANDSET_BG_PATH), HANDSET_BG_PATH.stat().st_mtime_ns
     )
+    handset_mobile_uri = _load_png_data_uri(
+        str(HANDSET_MOBILE_BG_PATH), HANDSET_MOBILE_BG_PATH.stat().st_mtime_ns
+    )
     css = STYLE_PATH.read_text(encoding="utf-8")
-    asset_var = f":root {{\n    --handset-bg-url: {handset_uri};\n}}\n"
-    st.markdown(f"<style>{asset_var}{css}</style>", unsafe_allow_html=True)
+    asset_vars = (
+        ":root {\n"
+        f"    --handset-bg-url: {handset_uri};\n"
+        f"    --handset-mobile-bg-url: {handset_mobile_uri};\n"
+        "}\n"
+    )
+    st.markdown(f"<style>{asset_vars}{css}</style>", unsafe_allow_html=True)
 
 
 def render_header() -> None:

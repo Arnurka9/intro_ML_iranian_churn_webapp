@@ -823,6 +823,15 @@ div.stButton > button[kind="primary"]:hover {
     }
 }
 
+@media (max-width: 768px) {
+    .stApp {
+        background-image: var(--handset-mobile-bg-url);
+        background-position: center top;
+        background-size: 96vw auto;
+        background-attachment: fixed;
+    }
+}
+
 @media (max-width: 680px) {
     html {
         font-size: 15px !important;
